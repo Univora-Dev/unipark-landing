@@ -118,6 +118,18 @@ onUnmounted(() => {
               <LanguageSwitcher />
             </div>
 
+            <div class="px-6 pt-4">
+              <a
+                href="https://app.unipark.uz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-1 text-dark-600 hover:text-primary-600 transition-colors"
+              >
+                {{ t('header.login') }}
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+
             <!-- CTA Button -->
             <div class="p-6 border-t border-dark-200">
               <Button
