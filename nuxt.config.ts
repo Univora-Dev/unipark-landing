@@ -1,5 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { localizedSeoPaths } from './seo-routes'
+import { SAMPLE_CHECKS } from './app/data/sampleChecks'
+import { localizedSeoPaths, seoLocales } from './seo-routes'
+
+const localizedSampleCheckPaths = seoLocales.flatMap(({ prefix }) =>
+  SAMPLE_CHECKS.map(({ type, uuid }) => `${prefix}/checks/${type}/${uuid}`)
+)
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -131,7 +136,7 @@ export default defineNuxtConfig({
   // Nitro config for sitemap & robots
   nitro: {
     prerender: {
-      routes: localizedSeoPaths,
+      routes: [...localizedSeoPaths, ...localizedSampleCheckPaths],
       crawlLinks: true
     }
   },
