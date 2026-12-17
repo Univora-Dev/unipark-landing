@@ -122,7 +122,6 @@ const downloadPdf = () => {
           }"
         >
           {{ check.title }}
-          <span v-if="isSaleCheck" class="receipt-badge-subtitle">0</span>
         </div>
         <div class="receipt-metadata">
           <p class="receipt-id">EZ000000001223</p>
@@ -321,9 +320,7 @@ const downloadPdf = () => {
 }
 
 .receipt-badge.sale-badge {
-  height: 54px;
-  flex-direction: column;
-  gap: 1px;
+  height: 35px;
   background: transparent;
   border-radius: 0;
   color: #64748b;
@@ -334,11 +331,6 @@ const downloadPdf = () => {
   width: min(390px, 100%);
   white-space: nowrap;
   font-size: clamp(14px, 4vw, 20px);
-}
-
-.receipt-badge-subtitle {
-  color: #64748b;
-  font-size: 13px;
 }
 
 .receipt-metadata {
